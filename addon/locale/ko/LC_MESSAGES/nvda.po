@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: uTalk 2026.12.0\n"
+"Project-Id-Version: uTalk 2027.1.0\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-11-27 15:42+0700\n"
+"POT-Creation-Date: 2026-12-21 15:28+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Korean\n"
@@ -12,183 +12,207 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: ChaiBot Addon\n"
 
-#: settingsPanel.py:84
+#: settingsPanel.py:116
 msgid "&Application rules (one per line: name=off, name=main or name=alt):"
 msgstr "&응용 프로그램 규칙 (줄당 하나: name=off, name=main 또는 name=alt):"
 
-#: uTalkCore.py:62
+#: settingsPanel.py:90
+msgid "&Count display:"
+msgstr "개수 표시(&C):"
+
+#: uTalkCore.py:74
 msgid "...truncated"
 msgstr "...잘림"
 
-#: uTalkCore.py:483
+#: uTalkCore.py:625
 msgid "Alternate language"
 msgstr "대체 언어"
 
-#: settingsPanel.py:57
+#: settingsPanel.py:66
 msgid "Alternate language code:"
 msgstr "대체 언어 코드:"
 
-#: uTalkCore.py:505
+#: uTalkCore.py:647
 msgid "Alternate language is not set. Press the shortcut twice to open the uTalk settings and add phrases."
 msgstr "대체 언어가 설정되지 않았습니다. 단축키를 두 번 눌러 uTalk 설정에서 문구를 추가하세요."
 
-#: settingsPanel.py:79
+#: settingsPanel.py:111
 msgid "Announce copy, cut and paste &only when they take effect"
 msgstr "복사, 잘라내기, 붙여넣기는 &실행될 때만 알림"
 
-#: settingsPanel.py:72
+#: settingsPanel.py:105
+msgid "Announce the number of &items for copy, cut, paste and select all in File Explorer and on the desktop"
+msgstr "파일 탐색기 및 바탕 화면에서 복사, 잘라내기, 붙여넣기, 모두 선택 시 항목 수 알림(&I)"
+
+#: settingsPanel.py:97
+msgid "Announce the number of &lines in copied, cut, pasted and selected text"
+msgstr "복사, 잘라내기, 붙여넣기, 선택된 텍스트의 줄 수 알림(&L)"
+
+#: settingsPanel.py:81
 msgid "Announcement &detail:"
 msgstr "알림 &상세 정보:"
 
-#: settingsPanel.py:64
+#: settingsPanel.py:73
 msgid "Announcement &output:"
 msgstr "알림 &출력:"
 
-#: settingsPanel.py:19
+#: settingsPanel.py:20
 msgid "Beep only"
 msgstr "삐 소리만"
 
-#: settingsPanel.py:18
+#: settingsPanel.py:19
 msgid "Braille only"
 msgstr "점자만"
 
-#: uTalkCore.py:466
+#: uTalkCore.py:608
 msgid "Cannot detect the current application"
 msgstr "현재 응용 프로그램을 감지할 수 없습니다."
 
-#: settingsPanel.py:103
+#: settingsPanel.py:33
+msgid "Character"
+msgstr "문자"
+
+#: settingsPanel.py:135
 msgid "Command translations:"
 msgstr "명령어 번역:"
 
-#: settingsPanel.py:92
+#: settingsPanel.py:124
 msgid "Copy"
 msgstr "복사"
 
-#: settingsPanel.py:94
+#: settingsPanel.py:126
 msgid "Copy file"
 msgstr "파일 복사"
 
-#: settingsPanel.py:93
+#: settingsPanel.py:125
 msgid "Copy path"
 msgstr "경로 복사"
 
-#: uTalkCore.py:477
+#: uTalkCore.py:619
 msgid "Could not save the application rule"
 msgstr "응용 프로그램 규칙을 저장할 수 없습니다."
 
-#: settingsPanel.py:95
+#: settingsPanel.py:127
 msgid "Cut"
 msgstr "잘라내기"
 
-#: settingsPanel.py:26
+#: settingsPanel.py:27
 msgid "Detailed (adds counts and what undo or redo changed)"
 msgstr "상세함 (개수 및 실행 취소나 다시 실행으로 변경된 내용 추가)"
 
-#: uTalkCore.py:484
+#: uTalkCore.py:626
 msgid "English"
 msgstr "영어"
 
-#: settingsPanel.py:130
+#: settingsPanel.py:179
 msgid "Invalid configuration"
 msgstr "잘못된 설정"
 
-#: settingsPanel.py:148
+#: settingsPanel.py:197
 msgid "Line {line} of the application rules is not valid. Use name=off, name=main or name=alt."
 msgstr "응용 프로그램 규칙의 {line} 번째 줄이 잘못되었습니다. name=off, name=main 또는 name=alt를 사용하세요."
 
-#: uTalkCore.py:449
+#: uTalkCore.py:591
 msgid "Mute or unmute uTalk announcements"
 msgstr "uTalk 알림 음소거 또는 음소거 해제"
 
-#: uTalkCore.py:93
+#: settingsPanel.py:35
+msgid "None"
+msgstr "없음"
+
+#: uTalkCore.py:105
 msgid "Nothing to copy"
 msgstr "복사할 내용이 없습니다."
 
-#: uTalkCore.py:92
+#: uTalkCore.py:104
 msgid "Nothing to cut"
 msgstr "잘라낼 내용이 없습니다."
 
-#: settingsPanel.py:96
+#: settingsPanel.py:128
 msgid "Paste"
 msgstr "붙여넣기"
 
-#: settingsPanel.py:97
+#: settingsPanel.py:129
 msgid "Redo"
 msgstr "다시 실행"
 
-#: settingsPanel.py:115
+#: settingsPanel.py:147
 msgid "Restore Defaults"
 msgstr "기본값 복원"
 
-#: settingsPanel.py:98
+#: settingsPanel.py:130
 msgid "Save"
 msgstr "저장"
 
-#: settingsPanel.py:99
+#: settingsPanel.py:131
 msgid "Select all"
 msgstr "전체 선택"
 
-#: settingsPanel.py:25
+#: settingsPanel.py:26
 msgid "Short"
 msgstr "짧게"
 
-#: settingsPanel.py:16
+#: settingsPanel.py:17
 msgid "Speech and braille"
 msgstr "음성 및 점자"
 
-#: settingsPanel.py:17
+#: settingsPanel.py:18
 msgid "Speech only"
 msgstr "음성만"
 
-#: settingsPanel.py:134
+#: settingsPanel.py:183
 msgid "The text is longer than {limit} characters. Shorten it before saving."
 msgstr "텍스트가 {limit}글자보다 깁니다. 저장하기 전에 줄이세요."
 
-#: uTalkCore.py:459
+#: uTalkCore.py:601
 msgid "Turn uTalk off or on for the current application"
 msgstr "현재 응용 프로그램에서 uTalk 켜기 또는 끄기"
 
-#: settingsPanel.py:100
+#: settingsPanel.py:132
 msgid "Undo"
 msgstr "실행 취소"
 
-#: uTalkCore.py:134
+#: settingsPanel.py:34
+msgid "Word"
+msgstr "단어"
+
+#: uTalkCore.py:175
 msgid "added {text}"
 msgstr "{text} 추가됨"
 
-#: uTalkCore.py:132
+#: uTalkCore.py:173
 msgid "removed {text}"
 msgstr "{text} 제거됨"
 
-#: uTalkCore.py:127
+#: uTalkCore.py:168
 msgid "replaced {removed} with {added}"
 msgstr "{removed}을(를) {added}(으)로 바꿈"
 
-#: settingsPanel.py:38
-#: uTalkCore.py:139
+#: settingsPanel.py:47
+#: uTalkCore.py:180
 msgid "uTalk"
 msgstr "uTalk"
 
-#: uTalkCore.py:436
+#: uTalkCore.py:578
 msgid "uTalk multi tap. Once: swap languages. Twice: open settings. Three times: turn uTalk off or on for the current application. Four times: mute or unmute uTalk announcements"
 msgstr "uTalk 멀티 탭. 한 번: 언어 전환, 두 번: 설정 열기, 세 번: 현재 응용 프로그램에서 uTalk 켜기 또는 끄기, 네 번: uTalk 음성 안내 음소거 또는 해제"
 
-#: uTalkCore.py:457
+#: uTalkCore.py:599
 msgid "uTalk muted"
 msgstr "uTalk 음소거됨"
 
-#: uTalkCore.py:474
+#: uTalkCore.py:616
 msgid "uTalk off for {appName}"
 msgstr "{appName}에서 uTalk 꺼짐"
 
-#: uTalkCore.py:471
+#: uTalkCore.py:613
 msgid "uTalk on for {appName}"
 msgstr "{appName}에서 uTalk 켜짐"
 
-#: uTalkCore.py:457
+#: uTalkCore.py:599
 msgid "uTalk unmuted"
 msgstr "uTalk 음소거 해제됨"
 
-#: uTalkCore.py:109
+#: uTalkCore.py:150
 msgid "whitespace"
 msgstr "공백"

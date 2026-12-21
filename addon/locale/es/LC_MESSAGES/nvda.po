@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: uTalk 2026.12.0\n"
+"Project-Id-Version: uTalk 2027.1.0\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-11-27 15:42+0700\n"
+"POT-Creation-Date: 2026-12-21 15:28+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Spanish\n"
@@ -12,183 +12,207 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: ChaiBot Addon\n"
 
-#: settingsPanel.py:84
+#: settingsPanel.py:116
 msgid "&Application rules (one per line: name=off, name=main or name=alt):"
 msgstr "Reglas de &aplicación (una por línea: nombre=off, nombre=main o nombre=alt):"
 
-#: uTalkCore.py:62
+#: settingsPanel.py:90
+msgid "&Count display:"
+msgstr "&Mostrar recuento:"
+
+#: uTalkCore.py:74
 msgid "...truncated"
 msgstr "...truncado"
 
-#: uTalkCore.py:483
+#: uTalkCore.py:625
 msgid "Alternate language"
 msgstr "Idioma alternativo"
 
-#: settingsPanel.py:57
+#: settingsPanel.py:66
 msgid "Alternate language code:"
 msgstr "Código de idioma alternativo:"
 
-#: uTalkCore.py:505
+#: uTalkCore.py:647
 msgid "Alternate language is not set. Press the shortcut twice to open the uTalk settings and add phrases."
 msgstr "El idioma alternativo no está configurado. Pulse el atajo dos veces para abrir la configuración de uTalk y añadir frases."
 
-#: settingsPanel.py:79
+#: settingsPanel.py:111
 msgid "Announce copy, cut and paste &only when they take effect"
 msgstr "Anunciar copiar, cortar y pegar &solo cuando surtan efecto"
 
-#: settingsPanel.py:72
+#: settingsPanel.py:105
+msgid "Announce the number of &items for copy, cut, paste and select all in File Explorer and on the desktop"
+msgstr "Anunciar el número de &elementos al copiar, cortar, pegar y seleccionar todo en el Explorador de archivos y en el escritorio"
+
+#: settingsPanel.py:97
+msgid "Announce the number of &lines in copied, cut, pasted and selected text"
+msgstr "Anunciar el número de &líneas en el texto copiado, cortado, pegado y seleccionado"
+
+#: settingsPanel.py:81
 msgid "Announcement &detail:"
 msgstr "&Detalle de los anuncios:"
 
-#: settingsPanel.py:64
+#: settingsPanel.py:73
 msgid "Announcement &output:"
 msgstr "&Salida de los anuncios:"
 
-#: settingsPanel.py:19
+#: settingsPanel.py:20
 msgid "Beep only"
 msgstr "Solo pitido"
 
-#: settingsPanel.py:18
+#: settingsPanel.py:19
 msgid "Braille only"
 msgstr "Solo braille"
 
-#: uTalkCore.py:466
+#: uTalkCore.py:608
 msgid "Cannot detect the current application"
 msgstr "No se puede detectar la aplicación actual"
 
-#: settingsPanel.py:103
+#: settingsPanel.py:33
+msgid "Character"
+msgstr "Carácter"
+
+#: settingsPanel.py:135
 msgid "Command translations:"
 msgstr "Traducciones de comandos:"
 
-#: settingsPanel.py:92
+#: settingsPanel.py:124
 msgid "Copy"
 msgstr "Copiar"
 
-#: settingsPanel.py:94
+#: settingsPanel.py:126
 msgid "Copy file"
 msgstr "Copiar archivo"
 
-#: settingsPanel.py:93
+#: settingsPanel.py:125
 msgid "Copy path"
 msgstr "Copiar ruta"
 
-#: uTalkCore.py:477
+#: uTalkCore.py:619
 msgid "Could not save the application rule"
 msgstr "No se pudo guardar la regla de aplicación"
 
-#: settingsPanel.py:95
+#: settingsPanel.py:127
 msgid "Cut"
 msgstr "Cortar"
 
-#: settingsPanel.py:26
+#: settingsPanel.py:27
 msgid "Detailed (adds counts and what undo or redo changed)"
 msgstr "Detallado (añade recuentos y lo que cambió al deshacer o rehacer)"
 
-#: uTalkCore.py:484
+#: uTalkCore.py:626
 msgid "English"
 msgstr "Inglés"
 
-#: settingsPanel.py:130
+#: settingsPanel.py:179
 msgid "Invalid configuration"
 msgstr "Configuración no válida"
 
-#: settingsPanel.py:148
+#: settingsPanel.py:197
 msgid "Line {line} of the application rules is not valid. Use name=off, name=main or name=alt."
 msgstr "La línea {line} de las reglas de aplicación no es válida. Utilice nombre=off, nombre=main o nombre=alt."
 
-#: uTalkCore.py:449
+#: uTalkCore.py:591
 msgid "Mute or unmute uTalk announcements"
 msgstr "Silenciar o activar los anuncios de uTalk"
 
-#: uTalkCore.py:93
+#: settingsPanel.py:35
+msgid "None"
+msgstr "Ninguno"
+
+#: uTalkCore.py:105
 msgid "Nothing to copy"
 msgstr "No hay nada que copiar"
 
-#: uTalkCore.py:92
+#: uTalkCore.py:104
 msgid "Nothing to cut"
 msgstr "No hay nada que cortar"
 
-#: settingsPanel.py:96
+#: settingsPanel.py:128
 msgid "Paste"
 msgstr "Pegar"
 
-#: settingsPanel.py:97
+#: settingsPanel.py:129
 msgid "Redo"
 msgstr "Rehacer"
 
-#: settingsPanel.py:115
+#: settingsPanel.py:147
 msgid "Restore Defaults"
 msgstr "Restaurar valores predeterminados"
 
-#: settingsPanel.py:98
+#: settingsPanel.py:130
 msgid "Save"
 msgstr "Guardar"
 
-#: settingsPanel.py:99
+#: settingsPanel.py:131
 msgid "Select all"
 msgstr "Seleccionar todo"
 
-#: settingsPanel.py:25
+#: settingsPanel.py:26
 msgid "Short"
 msgstr "Corto"
 
-#: settingsPanel.py:16
+#: settingsPanel.py:17
 msgid "Speech and braille"
 msgstr "Voz y braille"
 
-#: settingsPanel.py:17
+#: settingsPanel.py:18
 msgid "Speech only"
 msgstr "Solo voz"
 
-#: settingsPanel.py:134
+#: settingsPanel.py:183
 msgid "The text is longer than {limit} characters. Shorten it before saving."
 msgstr "El texto supera los {limit} caracteres. Acórtalo antes de guardar."
 
-#: uTalkCore.py:459
+#: uTalkCore.py:601
 msgid "Turn uTalk off or on for the current application"
 msgstr "Desactivar o activar uTalk para la aplicación actual"
 
-#: settingsPanel.py:100
+#: settingsPanel.py:132
 msgid "Undo"
 msgstr "Deshacer"
 
-#: uTalkCore.py:134
+#: settingsPanel.py:34
+msgid "Word"
+msgstr "Palabra"
+
+#: uTalkCore.py:175
 msgid "added {text}"
 msgstr "añadido {text}"
 
-#: uTalkCore.py:132
+#: uTalkCore.py:173
 msgid "removed {text}"
 msgstr "eliminado {text}"
 
-#: uTalkCore.py:127
+#: uTalkCore.py:168
 msgid "replaced {removed} with {added}"
 msgstr "reemplazado {removed} por {added}"
 
-#: settingsPanel.py:38
-#: uTalkCore.py:139
+#: settingsPanel.py:47
+#: uTalkCore.py:180
 msgid "uTalk"
 msgstr "uTalk"
 
-#: uTalkCore.py:436
+#: uTalkCore.py:578
 msgid "uTalk multi tap. Once: swap languages. Twice: open settings. Three times: turn uTalk off or on for the current application. Four times: mute or unmute uTalk announcements"
 msgstr "Multitoque de uTalk. Una vez: cambiar idiomas. Dos veces: abrir configuración. Tres veces: desactivar o activar uTalk para la aplicación actual. Cuatro veces: silenciar o activar los anuncios de uTalk"
 
-#: uTalkCore.py:457
+#: uTalkCore.py:599
 msgid "uTalk muted"
 msgstr "uTalk silenciado"
 
-#: uTalkCore.py:474
+#: uTalkCore.py:616
 msgid "uTalk off for {appName}"
 msgstr "uTalk desactivado para {appName}"
 
-#: uTalkCore.py:471
+#: uTalkCore.py:613
 msgid "uTalk on for {appName}"
 msgstr "uTalk activado para {appName}"
 
-#: uTalkCore.py:457
+#: uTalkCore.py:599
 msgid "uTalk unmuted"
 msgstr "uTalk con sonido activado"
 
-#: uTalkCore.py:109
+#: uTalkCore.py:150
 msgid "whitespace"
 msgstr "espacio en blanco"

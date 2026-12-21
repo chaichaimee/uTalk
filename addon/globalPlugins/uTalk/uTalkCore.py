@@ -21,7 +21,9 @@ import ui
 from comtypes import COMError
 from gui.settingsDialogs import NVDASettingsDialog
 from . import config as uconfig
+from . import itemCounter
 from . import settingsPanel
+from . import textCounter
 
 addonHandler.initTranslation()
 
@@ -39,6 +41,16 @@ _SETTINGS_POPUP_DELAY_MS = 300
 _MAX_DIFF_TEXT_LENGTH = 100000
 _SLOW_TEXT_READ_SECONDS = 0.15
 _MAX_SNIPPET_LENGTH = 30
+_MAX_WORD_COUNT_TEXT_LENGTH = 200000
+_SELECTION_COUNT_DELAY_MS = 150
+_CLIPBOARD_BUSY_RETRY_MS = 40
+_CLIPBOARD_BUSY_RETRIES = 4
+_EXPLORER_APP_NAME = "explorer"
+_SELECTION_ITEM_ROLES = (
+	controlTypes.Role.LISTITEM,
+	controlTypes.Role.LIST,
+	controlTypes.Role.TABLEROW
+)
 _DIRECT_MESSAGE_KEY = "direct"
 
 _COMMAND_BEEPS = {
@@ -93,14 +105,43 @@ def _getFailureText(key):
 	return _("Nothing to copy")
 
 
-def _describeLength(text):
-	characterCount = len(text)
-	detail = ngettext("{count} character", "{count} characters", characterCount).format(count=characterCount)
+def _isExplorerClipboardContext(focusObject):
+	if _getAppName(focusObject) != _EXPLORER_APP_NAME:
+		return False
+	return getattr(focusObject, "role", None) != controlTypes.Role.EDITABLETEXT
+
+
+def _isExplorerSelectionContext(focusObject):
+	if _getAppName(focusObject) != _EXPLORER_APP_NAME:
+		return False
+	return getattr(focusObject, "role", None) in _SELECTION_ITEM_ROLES
+
+
+def _describeItemCount(itemCount):
+	return ngettext("{count} item", "{count} items", itemCount).format(count=itemCount)
+
+
+def _describeCount(text, countMode):
+	if countMode == textCounter.COUNT_MODE_NONE:
+		return ""
+	if countMode == textCounter.COUNT_MODE_WORD:
+		if len(text) > _MAX_WORD_COUNT_TEXT_LENGTH:
+			return ""
+		wordCount = textCounter.countWords(text)
+		return ngettext("{count} word", "{count} words", wordCount).format(count=wordCount)
+	characterCount = textCounter.countCharacters(text)
+	return ngettext("{count} character", "{count} characters", characterCount).format(count=characterCount)
+
+
+def _describeLength(text, countMode, includeLines=True):
+	parts = []
 	lineCount = len(text.splitlines())
-	if lineCount > 1:
-		lineDetail = ngettext("{count} line", "{count} lines", lineCount).format(count=lineCount)
-		return f"{lineDetail} {detail}"
-	return detail
+	if includeLines and lineCount > 1:
+		parts.append(ngettext("{count} line", "{count} lines", lineCount).format(count=lineCount))
+	countDetail = _describeCount(text, countMode)
+	if countDetail:
+		parts.append(countDetail)
+	return " ".join(parts)
 
 
 def _makeSnippet(text):
@@ -167,6 +208,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self._settingsPopupTimer = None
 		self._pendingTimers = {}
 		self._slowTextApps = set()
+		self._selectionRequestId = 0
 
 		try:
 			if settingsPanel.uTalkSettingsPanel not in NVDASettingsDialog.categoryClasses:
@@ -263,7 +305,17 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			return
 		self._presentText(_getFailureText(key))
 
-	def _buildClipboardDetail(self):
+	def _wantsItemCount(self):
+		return bool(self.config.get("announceItemCount", True)) and not self._isBeepMode()
+
+	def _readClipboardItemCount(self, focusObject):
+		if not self._wantsItemCount() or not _isExplorerClipboardContext(focusObject):
+			return 0
+		return itemCounter.countClipboardItems()
+
+	def _buildClipboardDetail(self, itemCount):
+		if itemCount > 0:
+			return _describeItemCount(itemCount)
 		if not self._isDetailed():
 			return ""
 		try:
@@ -271,10 +323,23 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		except OSError as e:
 			logHandler.log.debugWarning(f"uTalk: Clipboard could not be read for details: {e}")
 			return ""
-		return _describeLength(clipboardText) if clipboardText else ""
+		if not clipboardText:
+			return ""
+		return self._describeText(clipboardText)
 
-	def _announceClipboardCommand(self, key, appMode):
-		self._announceCommand(key, appMode, self._buildClipboardDetail())
+	def _announceClipboardCommand(self, key, appMode, knownItemCount=None, busyRetries=_CLIPBOARD_BUSY_RETRIES):
+		self._pendingTimers.pop(key, None)
+		if self.isTerminated or not self._shouldAnnounce(appMode):
+			return
+		itemCount = knownItemCount
+		if itemCount is None:
+			itemCount = self._readClipboardItemCount(api.getFocusObject())
+		if itemCount is None and busyRetries > 0:
+			self._scheduleAnnouncement(
+				key, _CLIPBOARD_BUSY_RETRY_MS, self._announceClipboardCommand, key, appMode, None, busyRetries - 1
+			)
+			return
+		self._announceCommand(key, appMode, self._buildClipboardDetail(itemCount or 0))
 
 	def _startClipboardCommand(self, key, appMode, baselineSequence):
 		if not self._shouldAnnounce(appMode):
@@ -412,7 +477,12 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		if self.config.get("verifyActions", True) and not _canPasteHere(focusObject):
 			logHandler.log.debug("uTalk: Paste announcement skipped in %s, role %s", _getAppName(focusObject), focusObject.role)
 			return
-		self._scheduleAnnouncement("paste", _ANNOUNCE_DELAY_MS, self._announceClipboardCommand, "paste", appMode)
+		# Counted before the paste runs: a cut and paste in Explorer empties the
+		# clipboard as soon as the move finishes.
+		itemCount = self._readClipboardItemCount(focusObject)
+		self._scheduleAnnouncement(
+			"paste", _ANNOUNCE_DELAY_MS, self._announceClipboardCommand, "paste", appMode, itemCount
+		)
 
 	def script_announceUndo(self, gesture):
 		self._handleUndoRedo(gesture, "undo")
@@ -420,8 +490,80 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	def script_announceRedo(self, gesture):
 		self._handleUndoRedo(gesture, "redo")
 
+	def _describeText(self, text):
+		return _describeLength(
+			text,
+			self.config.get("countMode", textCounter.DEFAULT_COUNT_MODE),
+			bool(self.config.get("announceLineCount", True))
+		)
+
+	def _wantsSelectionTextCount(self):
+		countMode = self.config.get("countMode", textCounter.DEFAULT_COUNT_MODE)
+		hasTextDetail = countMode != textCounter.COUNT_MODE_NONE or self.config.get("announceLineCount", True)
+		return self._isDetailed() and bool(hasTextDetail)
+
+	def _readSelectionText(self, focusObject):
+		if not focusObject or _isBrowseModeActive(focusObject) or not hasattr(focusObject, "makeTextInfo"):
+			return None
+		appName = _getAppName(focusObject)
+		if appName in self._slowTextApps:
+			return None
+		startTime = time.perf_counter()
+		try:
+			selectionInfo = focusObject.makeTextInfo(textInfos.POSITION_SELECTION)
+			if not selectionInfo or selectionInfo.isCollapsed:
+				return None
+			selectedText = selectionInfo.clipboardText
+		except _TEXT_READ_ERRORS as e:
+			logHandler.log.debugWarning(f"uTalk: Could not read the selection for counting: {e}")
+			return None
+		if time.perf_counter() - startTime > _SLOW_TEXT_READ_SECONDS:
+			self._slowTextApps.add(appName)
+			logHandler.log.debugWarning(f"uTalk: Text reads are slow in {appName}, selection counts disabled for it.")
+		return selectedText
+
+	def _announceSelectAllText(self, appMode):
+		self._pendingTimers.pop("selectAll", None)
+		if self.isTerminated:
+			return
+		selectedText = self._readSelectionText(api.getFocusObject())
+		detail = self._describeText(selectedText) if selectedText else ""
+		self._announceCommand("selectAll", appMode, detail)
+
 	def script_announceSelectAll(self, gesture):
-		self._handleSimpleCommand(gesture, "selectAll")
+		focusObject = api.getFocusObject()
+		wantsItems = self._wantsItemCount() and _isExplorerSelectionContext(focusObject)
+		if not (wantsItems or self._wantsSelectionTextCount()):
+			self._handleSimpleCommand(gesture, "selectAll")
+			return
+		appMode = self._getAppMode(focusObject)
+		self._forwardGesture(gesture)
+		if not self._shouldAnnounce(appMode):
+			return
+		if wantsItems:
+			self._scheduleAnnouncement(
+				"selectAll", _SELECTION_COUNT_DELAY_MS, self._requestSelectAllCount,
+				appMode, focusObject.windowHandle, focusObject.windowClassName
+			)
+			return
+		self._scheduleAnnouncement("selectAll", _SELECTION_COUNT_DELAY_MS, self._announceSelectAllText, appMode)
+
+	def _requestSelectAllCount(self, appMode, windowHandle, windowClassName):
+		self._pendingTimers.pop("selectAll", None)
+		if self.isTerminated:
+			return
+		self._selectionRequestId += 1
+		requestId = self._selectionRequestId
+		itemCounter.requestSelectedItemCount(
+			windowHandle, windowClassName,
+			lambda selectedCount: self._announceSelectAllCount(requestId, appMode, selectedCount)
+		)
+
+	def _announceSelectAllCount(self, requestId, appMode, selectedCount):
+		if requestId != self._selectionRequestId:
+			return
+		detail = _describeItemCount(selectedCount) if selectedCount else ""
+		self._announceCommand("selectAll", appMode, detail)
 
 	def script_announceSave(self, gesture):
 		self._handleSimpleCommand(gesture, "save")

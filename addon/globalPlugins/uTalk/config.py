@@ -8,6 +8,7 @@ import tempfile
 import globalVars
 import addonHandler
 import logHandler
+from . import textCounter
 
 addonHandler.initTranslation()
 
@@ -18,6 +19,7 @@ MAX_PHRASE_LENGTH = 200
 
 OUTPUT_MODES = ("speechBraille", "speech", "braille", "beep")
 VERBOSITY_LEVELS = ("short", "detailed")
+COUNT_MODES = textCounter.COUNT_MODES
 APP_RULE_VALUES = ("off", "main", "alt")
 
 DEFAULT_CONFIG = {
@@ -25,6 +27,9 @@ DEFAULT_CONFIG = {
 	"language_alt": "",
 	"outputMode": "speechBraille",
 	"verbosity": "short",
+	"countMode": textCounter.DEFAULT_COUNT_MODE,
+	"announceLineCount": True,
+	"announceItemCount": True,
 	"verifyActions": True,
 	"appRules": {
 		"cmd": "off",
@@ -229,6 +234,8 @@ def _isValidValue(key, value):
 		return value in OUTPUT_MODES
 	if key == "verbosity":
 		return value in VERBOSITY_LEVELS
+	if key == "countMode":
+		return value in COUNT_MODES
 	if key == "appRules":
 		return _isValidAppRules(value)
 	if isinstance(defaultValue, bool):

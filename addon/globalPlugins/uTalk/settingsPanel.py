@@ -7,6 +7,7 @@ import addonHandler
 from gui import guiHelper
 from gui.settingsDialogs import SettingsPanel
 from . import config as uconfig
+from . import textCounter
 
 addonHandler.initTranslation()
 
@@ -24,6 +25,14 @@ def _getVerbosityChoices():
 	return (
 		("short", _("Short")),
 		("detailed", _("Detailed (adds counts and what undo or redo changed)"))
+	)
+
+
+def _getCountChoices():
+	return (
+		(textCounter.COUNT_MODE_CHARACTER, _("Character")),
+		(textCounter.COUNT_MODE_WORD, _("Word")),
+		(textCounter.COUNT_MODE_NONE, _("None"))
 	)
 
 
@@ -74,6 +83,29 @@ class uTalkSettingsPanel(SettingsPanel):
 			choices=[label for value, label in self.verbosityChoices]
 		)
 		self.verbosityChoice.SetSelection(_getChoiceIndex(self.verbosityChoices, self.configData.get("verbosity")))
+		self.verbosityChoice.Bind(wx.EVT_CHOICE, self.onVerbosityChanged)
+
+		self.countChoices = _getCountChoices()
+		self.countChoice = sHelper.addLabeledControl(
+			_("&Count display:"),
+			wx.Choice,
+			choices=[label for value, label in self.countChoices]
+		)
+		self.countChoice.SetSelection(_getChoiceIndex(self.countChoices, self.configData.get("countMode")))
+
+		self.lineCountCheckBox = sHelper.addItem(
+			wx.CheckBox(self, label=_("Announce the number of &lines in copied, cut, pasted and selected text"))
+		)
+		self.lineCountCheckBox.SetValue(bool(self.configData.get("announceLineCount", True)))
+		self.updateTextDetailState()
+
+		self.itemCountCheckBox = sHelper.addItem(
+			wx.CheckBox(
+				self,
+				label=_("Announce the number of &items for copy, cut, paste and select all in File Explorer and on the desktop")
+			)
+		)
+		self.itemCountCheckBox.SetValue(bool(self.configData.get("announceItemCount", True)))
 
 		self.verifyCheckBox = sHelper.addItem(
 			wx.CheckBox(self, label=_("Announce copy, cut and paste &only when they take effect"))
@@ -116,11 +148,28 @@ class uTalkSettingsPanel(SettingsPanel):
 		resetBtn.Bind(wx.EVT_BUTTON, self.onReset)
 		sHelper.addItem(resetBtn)
 
+	def getSelectedVerbosity(self):
+		return self.verbosityChoices[self.verbosityChoice.GetSelection()][0]
+
+	def updateTextDetailState(self):
+		# Text counts are only part of the detailed announcements
+		isDetailed = self.getSelectedVerbosity() == "detailed"
+		self.countChoice.Enable(isDetailed)
+		self.lineCountCheckBox.Enable(isDetailed)
+
+	def onVerbosityChanged(self, event):
+		self.updateTextDetailState()
+		event.Skip()
+
 	def onReset(self, event):
 		defaults = uconfig.getDefaultConfig()
 		self.langField.SetValue(defaults["language_alt"])
 		self.outputChoice.SetSelection(_getChoiceIndex(self.outputChoices, defaults["outputMode"]))
 		self.verbosityChoice.SetSelection(_getChoiceIndex(self.verbosityChoices, defaults["verbosity"]))
+		self.countChoice.SetSelection(_getChoiceIndex(self.countChoices, defaults["countMode"]))
+		self.lineCountCheckBox.SetValue(defaults["announceLineCount"])
+		self.updateTextDetailState()
+		self.itemCountCheckBox.SetValue(defaults["announceItemCount"])
 		self.verifyCheckBox.SetValue(defaults["verifyActions"])
 		self.rulesField.SetValue(uconfig.formatAppRules(defaults["appRules"]))
 		for key, ctrl in self.altControls.items():
@@ -158,7 +207,10 @@ class uTalkSettingsPanel(SettingsPanel):
 		newConfig = dict(self.configData)
 		newConfig["language_alt"] = self.langField.GetValue()
 		newConfig["outputMode"] = self.outputChoices[self.outputChoice.GetSelection()][0]
-		newConfig["verbosity"] = self.verbosityChoices[self.verbosityChoice.GetSelection()][0]
+		newConfig["verbosity"] = self.getSelectedVerbosity()
+		newConfig["countMode"] = self.countChoices[self.countChoice.GetSelection()][0]
+		newConfig["announceLineCount"] = self.lineCountCheckBox.GetValue()
+		newConfig["announceItemCount"] = self.itemCountCheckBox.GetValue()
 		newConfig["verifyActions"] = self.verifyCheckBox.GetValue()
 		newConfig["appRules"] = uconfig.parseAppRules(self.rulesField.GetValue())[0]
 
